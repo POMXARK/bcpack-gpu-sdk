@@ -11,3 +11,4 @@ pub mod descriptor_paging;
 pub mod ffi;
 pub mod gpu_decoder;
 pub mod primitives;
+pub mod timing_wheel;
