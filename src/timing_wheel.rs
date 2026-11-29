@@ -246,7 +246,8 @@ mod tests {
         }
         for i in (1..5_000u32).step_by(11) {
             let new_due = 50 + (u64::from(i) % 300);
-            assert!(wheel.update_due(i, new_due, |v| *v += 1));
+            let updated = wheel.update_due(i, new_due, |v| *v += 1);
+            assert_eq!(updated, ref_map.contains_key(&i));
             if let Some(e) = ref_map.get_mut(&i) {
                 e.0 = new_due;
                 e.1 += 1;
